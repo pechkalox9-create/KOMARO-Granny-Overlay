@@ -26,7 +26,7 @@ public class MainActivity extends Activity {
     private WindowManager wm;
     private View panel;
     private DemoSceneView scene;
-    private boolean showItems = true, showGranny = true, showGrandpa = true, nightMode = true;
+    private boolean showItems = true, showGranny = true, showGrandpa = true, nightMode = true, showLines = true, showNames = true;
 
     private int dp(float value) {
         return (int) (value * getResources().getDisplayMetrics().density + 0.5f);
@@ -145,6 +145,8 @@ public class MainActivity extends Activity {
         addToggle(box, "ESP ITEMS", showItems, checked -> { showItems = checked; scene.invalidate(); });
         addToggle(box, "ESP GRANNY", showGranny, checked -> { showGranny = checked; scene.invalidate(); });
         addToggle(box, "ESP GRANDPA", showGrandpa, checked -> { showGrandpa = checked; scene.invalidate(); });
+        addToggle(box, "ESP LINES", showLines, checked -> { showLines = checked; scene.invalidate(); });
+        addToggle(box, "ESP NAMES", showNames, checked -> { showNames = checked; scene.invalidate(); });
         addToggle(box, "NIGHT MODE", nightMode, checked -> { nightMode = checked; scene.invalidate(); });
 
         Button close = new Button(this);
@@ -181,8 +183,11 @@ public class MainActivity extends Activity {
         private void entity(Canvas c, float x, float y, float w, float h, int color, String name, String distance) {
             p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(dp(2)); p.setColor(color);
             c.drawRoundRect(x, y, x + w, y + h, dp(5), dp(5), p);
-            p.setStyle(Paint.Style.FILL); p.setTypeface(Typeface.DEFAULT_BOLD); p.setTextSize(dp(10));
-            p.setColor(color); c.drawText(name, x, y - dp(5), p);
+            p.setStyle(Paint.Style.FILL);
+            if (showNames) {
+                p.setTypeface(Typeface.DEFAULT_BOLD); p.setTextSize(dp(10));
+                p.setColor(color); c.drawText(name, x, y - dp(5), p);
+            }
             p.setTypeface(Typeface.DEFAULT); p.setTextSize(dp(9));
             c.drawText(distance, x, y + h + dp(12), p);
         }
@@ -202,6 +207,15 @@ public class MainActivity extends Activity {
             p.setStyle(Paint.Style.FILL); p.setColor(Color.WHITE); p.setTextSize(dp(9));
             canvas.drawText("SIMULATED SCENE • NOT GAME DATA", dp(8), h - dp(7), p);
 
+            if (showLines) {
+                float originX = w * .50f, originY = h * .91f;
+                if (showGranny) line(canvas, originX, originY, w * .245f, h * .42f, Color.rgb(255, 82, 105), dp(1.5f));
+                if (showGrandpa) line(canvas, originX, originY, w * .715f, h * .395f, Color.rgb(255, 174, 66), dp(1.5f));
+                if (showItems) {
+                    line(canvas, originX, originY, w * .44f, h * .725f, Color.rgb(72, 220, 150), dp(1.2f));
+                    line(canvas, originX, originY, w * .78f, h * .745f, Color.rgb(72, 220, 150), dp(1.2f));
+                }
+            }
             if (showGranny) entity(canvas, w * .12f, h * .22f, w * .25f, h * .40f,
                     Color.rgb(255, 82, 105), "GRANNY", "12 m");
             if (showGrandpa) entity(canvas, w * .60f, h * .18f, w * .23f, h * .43f,
