@@ -20,3 +20,8 @@ The initial version is an overlay/UI prototype. It does not inject code into Gra
 ## Build
 
 Build instructions will be added after the Android project scaffold and CI workflow are committed.
+
+
+## Build
+
+A GitHub Actions workflow builds the debug APK on pushes to `main`. Open the repository's Actions tab and download the `KOMARO-Granny-Overlay-debug` artifact from a successful run.
